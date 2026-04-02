@@ -60,4 +60,25 @@ public class ReservationServiceTest {
         // Then
         assertTrue(result.isOk());
     }
+
+    @Test // Test de vérification d'annulation de réservation
+    void test_cancel_frees_slot() {
+        // Given
+        ReservationService service = new ReservationService();
+
+        var start1 = LocalDateTime.of(2026,2,10,10,0);
+        var end1 = LocalDateTime.of(2026,2,10,11,0);
+
+        var start2 = LocalDateTime.of(2026,2,10,10,30);
+        var end2 = LocalDateTime.of(2026,2,10,11,30);
+
+        // When
+        var r1 = service.createReservation("Alice",1,start1,end1);
+        service.cancel(r1.value().id());
+
+        var result = service.createReservation("Bob",1,start2,end2);
+
+        // Then
+        assertTrue(result.isOk());  // ← doit maintenant passer
+    }
 }

@@ -24,7 +24,20 @@ public class ReservationServiceTest {
 
     @Test
     void test_create_overlap_conflict() {
-        // TODO: Given / When / Then
+
+        ReservationService service = new ReservationService();
+
+        LocalDateTime start1 = LocalDateTime.of(2025,1,1,10,0);
+        LocalDateTime end1 = LocalDateTime.of(2025,1,1,11,0);
+
+        service.createReservation("Alice", 1,start1,end1);
+
+        LocalDateTime start2 = LocalDateTime.of(2025,1,1,10,30);
+        LocalDateTime end2 = LocalDateTime.of(2025,1,1,11,30);
+
+        var result = service.createReservation("Alice", 1,start2,end2);
+
+        assertEquals(ErrorCode.CONFLICT, result.error());
     }
 
     @Test

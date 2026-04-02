@@ -48,5 +48,27 @@ public final class ReservationCsvStore {
     }
 
 
-    public void save(String path, List<Reservation> reservations){}
+    public void save(String path, List<Reservation> reservations){
+        List<String> lines = new ArrayList<>();
+
+        // En-tête obligatoire
+        lines.add("id;user;resourceId;start;end;status");
+
+        for (Reservation r : reservations) {
+            String line = r.id() + ";" +
+                    r.user() + ";" +
+                    r.resourceId() + ";" +
+                    r.start() + ";" +
+                    r.end() + ";" +
+                    r.status();
+
+            lines.add(line);
+        }
+
+        try {
+            Files.write(Path.of(path), lines);
+        } catch (IOException e) {
+            System.out.println("ERR IO error while saving file");
+        }
+    }
 }

@@ -14,6 +14,9 @@ public class Main {
         // Lecture de l'entrée utilisateur
         Scanner sc = new Scanner(System.in);
 
+        long resourceId;
+        String user;
+
         while(true) {
 
             String line = sc.nextLine();
@@ -37,8 +40,8 @@ public class Main {
 
                 // Crée une réservation
                 case "reserve":
-                    String user = parts[1];
-                    long resourceId = Long.parseLong(parts[2]);
+                    user = parts[1];
+                    resourceId = Long.parseLong(parts[2]);
                     LocalDateTime start = LocalDateTime.parse(parts[3]);
                     LocalDateTime end = LocalDateTime.parse(parts[4]);
 
@@ -75,14 +78,16 @@ public class Main {
                     service.replaceReservations(loaded);
                     System.out.println("OK loaded=" + loaded.size());
 
+                    // Recherche par User
                 case "findByUser":
-                    String user = parts[1];
+                    user = parts[1];
                     List<Reservation> byUser = service.findByUser(user);
                     System.out.println("OK count=" + byUser.size());
                     break;
 
+                // Recherche par Ressource
                 case "findByResource":
-                    long resourceId = Long.parseLong(parts[1]);
+                    resourceId = Long.parseLong(parts[1]);
                     List<Reservation> byRes = service.findByResource(resourceId);
                     System.out.println("OK count=" + byRes.size());
                     break;

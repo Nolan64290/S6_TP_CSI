@@ -2,6 +2,8 @@ package fr.univ.uppa.reservation;
 
 import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
+import java.util.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ReservationServiceTest {
@@ -80,5 +82,24 @@ public class ReservationServiceTest {
 
         // Then
         assertTrue(result.isOk());  // ← doit maintenant passer
+    }
+
+    @Test
+    void saveAndLoadShouldPreserveReservations() {
+        ReservationService service = new ReservationService();
+        ReservationCsvStore store = new ReservationCsvStore();
+
+        // Given
+        service.createReservation("Alice", 1,
+                LocalDateTime.parse("2026-03-20T10:00"),
+                LocalDateTime.parse("2026-03-20T11:00"));
+
+        // When
+        store.save("test.csv", service.listReservations());
+        List<Reservation> loaded = store.load("test.csv");
+
+        // Then
+        assertEquals(1, loaded.size());
+        assertEquals("Alice", loaded.get(0).user());
     }
 }

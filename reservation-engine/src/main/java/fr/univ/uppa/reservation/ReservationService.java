@@ -89,4 +89,28 @@ public final class ReservationService {
         }
         return Result.fail(ErrorCode.NOT_FOUND);
     }
+
+    /**
+     * Fonction qui permet de rechercher les réservations par utilisateurs
+     *
+     * @param user Nom de l'utilisateur recherché
+     * @return Retourne la liste des réservations avec l'utilisateur recherché
+     */
+    public List<Reservation> findByUser(String user){
+        return reservations.stream()
+                .filter(r->r.user().equals(user))
+                .toList();
+    }
+
+    /**
+     * Fonction qui permet de rechercher les réservations par identifiant de ressource
+     *
+     * @param resourceId Identifiant de la ressource recherchée
+     * @return Retourne la liste des réservations avec l'identifiant de ressource recherché
+     */
+    public List<Reservation> findByResource(long resourceId){
+        return reservations.stream()
+                .filter(r -> r.resourceId() == resourceId)
+                .toList();
+    }
 }

@@ -122,4 +122,25 @@ public class ReservationServiceTest {
         // Then
         assertEquals(Status.CANCELLED, loaded.get(0).status());
     }
+
+    @Test
+    void findByUserShouldReturnCorrectReservations() {
+        ReservationService service = new ReservationService();
+
+        // Given
+        service.createReservation("Alice", 1,
+                LocalDateTime.parse("2026-03-20T10:00"),
+                LocalDateTime.parse("2026-03-20T11:00"));
+
+        service.createReservation("Bob", 2,
+                LocalDateTime.parse("2026-03-20T12:00"),
+                LocalDateTime.parse("2026-03-20T13:00"));
+
+        // When
+        List<Reservation> result = service.findByUser("Alice");
+
+        // Then
+        assertEquals(1, result.size());
+        assertEquals("Alice", result.get(0).user());
+    }
 }

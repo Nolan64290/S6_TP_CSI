@@ -113,4 +113,18 @@ public final class ReservationService {
                 .filter(r -> r.resourceId() == resourceId)
                 .toList();
     }
+
+    /**
+     * Permet de remplacer la liste des réservations par la liste en paramètre
+     *
+     * @param loadedReservations Liste utilisée pour remplacer l'actuelle
+     */
+    public void replaceReservations(List<Reservation> loadedReservations){
+        reservations.clear();
+        reservations.addAll(loadedReservations);
+        nextId = loadedReservations.stream()
+                .mapToLong(Reservation::id)
+                .max()
+                .orElse(0)+1;
+    }
 }

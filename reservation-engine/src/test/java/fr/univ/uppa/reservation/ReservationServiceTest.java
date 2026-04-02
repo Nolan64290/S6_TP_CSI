@@ -189,4 +189,30 @@ public class ReservationServiceTest {
         assertFalse(result.isOk());
         assertEquals(ErrorCode.CONFLICT, result.error());
     }
+
+    @Test
+    void cancelledReservationShouldNotBlockAfterLoad() {
+        ReservationService service = new ReservationService();
+        ReservationCsvStore store = new ReservationCsvStore();
+
+        // Given
+        var res = service.createReservation("Alice", 1,
+                LocalDateTime.parse("2026-03-20T10:00"),
+                LocalDateTime.parse("2026-03-20T11:00"));
+
+        service.cancel(res.value().id());
+
+        store.save("test.csv", service.listReservations());
+
+        // When
+        List<Reservation> loaded = store.load("test.csv");
+        service.replaceReservations(loaded);
+
+        var result = service.createReservation("Bob", 1,
+                LocalDateTime.parse("2026-03-20T10:30"),
+                LocalDateTime.parse("2026-03-20T11:30"));
+
+        // Then
+        assertTrue(result.isOk());
+    }
 }

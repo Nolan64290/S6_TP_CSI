@@ -7,6 +7,12 @@ import java.util.*;
 
 public final class ReservationCsvStore {
 
+    /**
+     * Permet de charger les réservations stockées sur un fichier CSV
+     *
+     * @param path Fichier à partir duquel seront chargées les réservations
+     * @return Retourne une liste de réservations
+     */
     public List<Reservation> load(String path){
         List<Reservation> reservations = new ArrayList<>();
 
@@ -47,7 +53,12 @@ public final class ReservationCsvStore {
         return reservations;
     }
 
-
+    /**
+     * Permet de sauvegarder les réservations dans un fichier CSV
+     *
+     * @param path Fichier dans lequel seront écrites les réservations
+     * @param reservations Liste contenant toutes les réservations
+     */
     public void save(String path, List<Reservation> reservations){
         List<String> lines = new ArrayList<>();
 

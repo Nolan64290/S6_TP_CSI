@@ -6,17 +6,37 @@ import java.util.List;
 
 public final class ReservationService {
 
+    private final List<Reservation> reservations = new ArrayList<>();
+    private long nextId = 1;
+
+    /**
+     * Permet de vérifier l'existence d'une ressource
+     *
+     * @param resourceId Identifiant de ressource
+     * @return Retourne vrai si la ressource existe
+     */
     private static boolean resourceExists(long resourceId) {
         return resourceId == 1L || resourceId == 2L;
     }
 
-    private final List<Reservation> reservations = new ArrayList<>();
-    private long nextId = 1;
-
+    /**
+     * Permet de récupérer la liste des réservations
+     *
+     * @return Retourne une copie de la liste reservations
+     */
     public List<Reservation> listReservations() {
         return List.copyOf(reservations);
     }
 
+    /**
+     * Fonction qui permet de créer une réservation
+     *
+     * @param user Nom d'utilisateur
+     * @param resourceId Identifiant de ressource
+     * @param start Début de la réservation
+     * @param end Fin de la réservation
+     * @return Retourne Result.ok si la réservation a été créé, Result.fail sinon
+     */
     public Result<Reservation> createReservation(String user, long resourceId, LocalDateTime start, LocalDateTime end) {
         // Rule 1 - validate time: start < end
         if (!start.isBefore(end)) {
@@ -38,11 +58,26 @@ public final class ReservationService {
         return Result.ok(res);
     }
 
+    /**
+     * Fonction qui permet de vérifier qu'il n'y ait pas d'overlap
+     *
+     * @param s1 Début du premier créneau
+     * @param e1 Fin du premier créneau
+     * @param s2 Début du deuxième créneau
+     * @param e2 Fin du deuxième créneau
+     * @return Retourne vrai si les créneaux ne se chevauchent pas
+     */
     static boolean overlap(LocalDateTime s1, LocalDateTime e1, LocalDateTime s2, LocalDateTime e2) {
         // s1 < e2 AND s2 < e1
         return s1.isBefore(e2) && s2.isBefore(e1);
     }
 
+    /**
+     * Fonction qui permet de changer le statut d'une réservation de CONFIRMED à CANCELLED
+     *
+     * @param reservationId Identifiant de réservation
+     * @return Retourne Result.ok si la réservation a été annulé, Result.fail sinon
+     */
     public Result<Reservation> cancel(long reservationId) {
         for (int i = 0; i < reservations.size(); i++) {
             Reservation r = reservations.get(i);

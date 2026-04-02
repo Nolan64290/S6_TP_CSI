@@ -102,4 +102,24 @@ public class ReservationServiceTest {
         assertEquals(1, loaded.size());
         assertEquals("Alice", loaded.get(0).user());
     }
+
+    @Test
+    void cancelledReservationShouldStayCancelledAfterLoad() {
+        ReservationService service = new ReservationService();
+        ReservationCsvStore store = new ReservationCsvStore();
+
+        // Given
+        var res = service.createReservation("Bob", 1,
+                LocalDateTime.parse("2026-03-20T10:00"),
+                LocalDateTime.parse("2026-03-20T11:00"));
+
+        service.cancel(res.value().id());
+
+        // When
+        store.save("test.csv", service.listReservations());
+        List<Reservation> loaded = store.load("test.csv");
+
+        // Then
+        assertEquals(Status.CANCELLED, loaded.get(0).status());
+    }
 }

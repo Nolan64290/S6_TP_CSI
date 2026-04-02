@@ -1,7 +1,7 @@
 package fr.univ.uppa.reservation;
 
 import java.time.LocalDateTime;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
 
@@ -9,6 +9,8 @@ public class Main {
 
         // Création du service de réservation
         ReservationService service = new ReservationService();
+        // Création du service de sauvegarde CSV
+        ReservationCsvStore store = new ReservationCsvStore();
         // Lecture de l'entrée utilisateur
         Scanner sc = new Scanner(System.in);
 
@@ -59,6 +61,30 @@ public class Main {
                     } else {
                         System.out.println("ERR "+res.error());
                     }
+                    break;
+
+                // Sauvegarde dans reservations.csv
+                case "save":
+                    store.save("reservations.csv", service.listReservations());
+                    System.out.println("OK saved");
+                    break;
+
+                // Chargement de reservations.csv
+                case "load":
+                    List<Reservation> loaded = store.load("reservations.csv");
+                    service.replaceReservations(loaded);
+                    System.out.println("OK loaded=" + loaded.size());
+
+                case "findByUser":
+                    String user = parts[1];
+                    List<Reservation> byUser = service.findByUser(user);
+                    System.out.println("OK count=" + byUser.size());
+                    break;
+
+                case "findByResource":
+                    long resourceId = Long.parseLong(parts[1]);
+                    List<Reservation> byRes = service.findByResource(resourceId);
+                    System.out.println("OK count=" + byRes.size());
                     break;
 
                 default:

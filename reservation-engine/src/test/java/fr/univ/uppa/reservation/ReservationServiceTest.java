@@ -215,4 +215,28 @@ public class ReservationServiceTest {
         // Then
         assertTrue(result.isOk());
     }
+
+    @Test
+    void nextIdShouldBeCorrectAfterLoad() {
+        ReservationService service = new ReservationService();
+        ReservationCsvStore store = new ReservationCsvStore();
+
+        // Given
+        service.createReservation("Alice", 1,
+                LocalDateTime.parse("2026-03-20T10:00"),
+                LocalDateTime.parse("2026-03-20T11:00"));
+
+        store.save("test.csv", service.listReservations());
+
+        // When
+        List<Reservation> loaded = store.load("test.csv");
+        service.replaceReservations(loaded);
+
+        var result = service.createReservation("Bob", 1,
+                LocalDateTime.parse("2026-03-20T12:00"),
+                LocalDateTime.parse("2026-03-20T13:00"));
+
+        // Then
+        assertEquals(2, result.value().id());
+    }
 }

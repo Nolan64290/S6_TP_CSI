@@ -50,7 +50,7 @@ public class Main {
                     if(result.isOk()) {
                         System.out.println("OK reservationId="+result.value().id());
                     } else {
-                        System.out.println("ERR "+result.error());
+                        System.out.println("ERR "+result.error() + " overlap");
                     }
                     break;
 
@@ -62,7 +62,7 @@ public class Main {
                     if(res.isOk()) {
                         System.out.println("OK cancelled");
                     } else {
-                        System.out.println("ERR "+res.error());
+                        System.out.println("ERR "+res.error() + " reservationId=" + id);
                     }
                     break;
 
@@ -77,6 +77,7 @@ public class Main {
                     List<Reservation> loaded = store.load("reservations.csv");
                     service.replaceReservations(loaded);
                     System.out.println("OK loaded=" + loaded.size());
+                    break;
 
                     // Recherche par User
                 case "findByUser":

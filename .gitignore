@@ -1,1 +1,12 @@
-.idea/
+# Maven
+reservation-engine/target/
+
+# IntelliJ IDEA
+reservation-engine/.idea/
+reservation-engine/*.iml
+/out/
+
+# Système
+*.class
+*.log
+.DS_Store

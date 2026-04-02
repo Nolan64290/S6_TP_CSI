@@ -17,16 +17,29 @@ public final class ReservationService {
         return List.copyOf(reservations);
     }
 
-    public Result<Reservation> createReservation(long resourceId, LocalDateTime start, LocalDateTime end) {
-        // TODO: Rule 1 - validate time: start < end
-        // TODO: Rule 2 - validate resource exists (1 or 2)
-        // TODO: Rule 3 - check overlap on same resource
-        // TODO: if ok -> store new reservation and return ok
-        return Result.fail(ErrorCode.CONFLICT); // placeholder
+    public Result<Reservation> createReservation(String user, long resourceId, LocalDateTime start, LocalDateTime end) {
+        // Rule 1 - validate time: start < end
+        if (!start.isBefore(end)) {
+            return Result.fail(ErrorCode.INVALID_TIME);
+        }
+        // Rule 2 - validate resource exists (1 or 2)
+        if (!resourceExists(resourceId)) {
+            return Result.fail(ErrorCode.RESOURCE_NOT_FOUND);
+        }
+        // Rule 3 - check overlap on same resource
+        for (Reservation r : reservations) {
+            if (r.resourceId() == resourceId && r.status() == Status.CONFIRMED && overlap(start, end, r.start(), r.end())) {
+                return Result.fail(ErrorCode.CONFLICT);
+            }
+        }
+        // ok -> store new reservation and return ok
+        Reservation res = new Reservation(nextId++, user, resourceId, start, end, Status.CONFIRMED);
+        reservations.add(res);
+        return Result.ok(res);
     }
 
     static boolean overlap(LocalDateTime s1, LocalDateTime e1, LocalDateTime s2, LocalDateTime e2) {
-        // TODO: implement using: s1 < e2 AND s2 < e1
-        return false;
+        // s1 < e2 AND s2 < e1
+        return s1.isBefore(e2) && s2.isBefore(e1);
     }
 }

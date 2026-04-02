@@ -13,7 +13,7 @@ public final class ReservationService {
     private final List<Reservation> reservations = new ArrayList<>();
     private long nextId = 1;
 
-    public List<Reservation> allReservations() {
+    public List<Reservation> listReservations() {
         return List.copyOf(reservations);
     }
 
@@ -41,5 +41,17 @@ public final class ReservationService {
     static boolean overlap(LocalDateTime s1, LocalDateTime e1, LocalDateTime s2, LocalDateTime e2) {
         // s1 < e2 AND s2 < e1
         return s1.isBefore(e2) && s2.isBefore(e1);
+    }
+
+    public Result<Reservation> cancel(long reservationId) {
+        for (int i = 0; i < reservations.size(); i++) {
+            Reservation r = reservations.get(i);
+            if (r.id() == reservationId) {
+                Reservation cancelled = new Reservation(r.id(), r.user(), r.resourceId(), r.start(), r.end(), Status.CANCELLED);
+                reservations.set(i, cancelled);
+                return Result.ok(cancelled);
+            }
+        }
+        return Result.fail(ErrorCode.NOT_FOUND);
     }
 }
